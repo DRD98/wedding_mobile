@@ -18,7 +18,7 @@ window.WEDDING_CONFIG = {
   event: {
     isoStart: "2027-01-02T10:00:00+05:30",
     displayDate: "Saturday, January 02, 2027",
-    shortDate: "02 · 12 · 2027",
+    shortDate: "02 · 01 · 2027",
     displayTime: "10:00 in the Morning",
     cityLabel: "Karukutty, Angamaly",
     calendarTitle: "Wedding of Divya & Alexius",
