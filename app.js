@@ -145,74 +145,16 @@
   setText("footerDate", cfg.event.shortDate);
 
   // --------------------------------------------------------------------------
-  // 2. Editorial Photo Gallery & Fullscreen Lightbox
+  // 2. Editorial Photo Gallery (static, no fullscreen viewer)
   // --------------------------------------------------------------------------
   const allSlots = Array.isArray(cfg.gallery?.photos) ? cfg.gallery.photos : [];
-  const viewablePhotos = allSlots.filter((p) => typeof p?.src === "string" && p.src.trim() !== "");
   setText("galleryEyebrow", cfg.gallery?.eyebrow);
   setText("galleryHeading", cfg.gallery?.title);
 
-  const lightbox = $("lightboxDialog");
-  const lightboxImg = $("lightboxImg");
-  const lightboxCounter = $("lightboxCounter");
-  let activeIndex = 0;
-
-  const updateLightbox = (index) => {
-    if (!viewablePhotos.length) return;
-    activeIndex = (index + viewablePhotos.length) % viewablePhotos.length;
-    const item = viewablePhotos[activeIndex];
-    if (lightboxImg) {
-      lightboxImg.src = item.src;
-      lightboxImg.alt = item.alt || item.caption || coupleFull;
-    }
-    if (lightboxCounter) {
-      lightboxCounter.textContent = `${activeIndex + 1} / ${viewablePhotos.length}`;
-    }
-    setText("lightboxCaption", item.caption || "");
-    setText("lightboxDate", item.date || "");
-  };
-
-  const openLightbox = (src) => {
-    if (!viewablePhotos.length || !lightbox) return;
-    const idx = viewablePhotos.findIndex((p) => p.src === src);
-    updateLightbox(idx >= 0 ? idx : 0);
-    if (typeof lightbox.showModal === "function") {
-      lightbox.showModal();
-    }
-  };
-
-  // Hide prev/next arrows if only 1 real photo exists so far
-  const prevBtn = $("lightboxPrevBtn");
-  const nextBtn = $("lightboxNextBtn");
-  if (viewablePhotos.length <= 1) {
-    if (prevBtn) prevBtn.hidden = true;
-    if (nextBtn) nextBtn.hidden = true;
-  }
-
-  // Click featured arch portrait to open lightbox
-  const featuredBtn = $("featuredPhotoBtn");
-  if (featuredBtn) {
-    featuredBtn.addEventListener("click", () => {
-      if (cfg.featuredPhoto?.src) {
-        if (!viewablePhotos.some((p) => p.src === cfg.featuredPhoto.src)) {
-          viewablePhotos.unshift(cfg.featuredPhoto);
-        }
-        openLightbox(cfg.featuredPhoto.src);
-      }
-    });
-  }
-
   const createPhotoCard = (photo, slotIndex, variantClass, withOverlay = false) => {
     const hasSrc = typeof photo?.src === "string" && photo.src.trim() !== "";
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `photo-card ${variantClass}`;
-    btn.setAttribute(
-      "aria-label",
-      hasSrc
-        ? `View photo: ${photo.caption || photo.alt || slotIndex + 1}`
-        : `Photo placeholder: ${photo.caption || slotIndex + 1}`
-    );
+    const card = document.createElement("div");
+    card.className = `photo-card ${variantClass}`;
 
     const frame = document.createElement("div");
     frame.className = "photo-frame";
@@ -256,8 +198,6 @@
           frame.appendChild(dt);
         }
       }
-
-      btn.addEventListener("click", () => openLightbox(photo.src));
     } else {
       // Dreamy dark-red & champagne placeholder keepsake frame
       const ph = document.createElement("div");
@@ -291,14 +231,10 @@
         dt.textContent = photo.date;
         frame.appendChild(dt);
       }
-
-      btn.addEventListener("click", () => {
-        showToast("Drop a photo in assets/photos/ and add its path in config.js");
-      });
     }
 
-    btn.appendChild(frame);
-    return btn;
+    card.appendChild(frame);
+    return card;
   };
 
   const showcase = $("galleryShowcase");
@@ -342,43 +278,6 @@
         showcase.appendChild(createPhotoCard(allSlots[i], i, "photo-card-wide", true));
       }
     }
-  }
-
-  // Lightbox controls & touch swipe
-  $("lightboxCloseBtn")?.addEventListener("click", () => lightbox?.close());
-  $("lightboxPrevBtn")?.addEventListener("click", () => updateLightbox(activeIndex - 1));
-  $("lightboxNextBtn")?.addEventListener("click", () => updateLightbox(activeIndex + 1));
-
-  lightbox?.addEventListener("click", (e) => {
-    if (e.target === lightbox) lightbox.close();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (!lightbox?.open) return;
-    if (e.key === "ArrowLeft") updateLightbox(activeIndex - 1);
-    if (e.key === "ArrowRight") updateLightbox(activeIndex + 1);
-  });
-
-  const stage = $("lightboxStage");
-  if (stage) {
-    let touchStartX = 0;
-    stage.addEventListener(
-      "touchstart",
-      (e) => {
-        touchStartX = e.changedTouches[0]?.clientX || 0;
-      },
-      { passive: true }
-    );
-    stage.addEventListener(
-      "touchend",
-      (e) => {
-        const deltaX = (e.changedTouches[0]?.clientX || 0) - touchStartX;
-        if (Math.abs(deltaX) > 42) {
-          updateLightbox(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
-        }
-      },
-      { passive: true }
-    );
   }
 
   // --------------------------------------------------------------------------

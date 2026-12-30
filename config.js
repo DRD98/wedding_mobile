@@ -50,7 +50,7 @@ window.WEDDING_CONFIG = {
   note: {
     eyebrow: "A Note From Us",
     quote: "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.",
-    body: "With joyful hearts, we invite you to share in our laughter, our vows, and an unforgettable evening draped in candlelight and love.",
+    body: "With joyful hearts, we invite you to share in our laughter and an unforgettable evening draped in lights and love.",
     closing: "With all our love,",
   },
 
@@ -125,23 +125,4 @@ window.WEDDING_CONFIG = {
       },
     },
   },
-
-  // Order of the Day
-  schedule: [
-    {
-      time: "10:00 AM",
-      title: "Guest Arrival",
-      detail: "Welcome & seating at the church",
-    },
-    {
-      time: "3:30 PM",
-      title: "The Ceremony",
-      detail: "Exchange of vows & blessing",
-    },
-    {
-      time: "11 PM",
-      title: "Golden Hour & Cocktails",
-      detail: "Champagne toast & portraits",
-    }
-  ],
 };

@@ -107,7 +107,7 @@
           <div class="wreath-frame">
             <div class="wreath-halo" aria-hidden="true"></div>
             <img
-              src="assets/hero-wreath.jpg"
+              src="assets/hero-wreath.png"
               alt=""
               class="wreath-img"
               width="1024"
@@ -144,23 +144,16 @@
 
         <!-- Featured Arched Couple Portrait -->
         <figure class="featured-arch-wrap reveal">
-          <button
-            type="button"
-            class="featured-arch-btn"
-            id="featuredPhotoBtn"
-            aria-label="Open featured photograph"
-          >
-            <div class="featured-arch-outer">
-              <img
-                id="featuredPhotoImg"
-                src="assets/portrait-arch.jpg"
-                alt=""
-                class="featured-arch-img"
-                decoding="async"
-              />
-              <div class="arch-sheen" aria-hidden="true"></div>
-            </div>
-          </button>
+          <div class="featured-arch-outer">
+            <img
+              id="featuredPhotoImg"
+              src="assets/portrait-arch.jpg"
+              alt=""
+              class="featured-arch-img"
+              decoding="async"
+            />
+            <div class="arch-sheen" aria-hidden="true"></div>
+          </div>
           <figcaption class="featured-arch-caption" id="featuredPhotoCaption">
             First Step To Forever
           </figcaption>
@@ -200,7 +193,7 @@
       <!-- ========== 3. POETIC LOVE NOTE ========== -->
       <section class="note-section reveal">
         <div class="floral-divider" aria-hidden="true">
-          <img src="assets/floral-divider.jpg" alt="" loading="lazy" decoding="async" />
+          <img src="assets/floral-divider.png" alt="" loading="lazy" decoding="async" />
         </div>
         <p class="eyebrow" id="noteEyebrow">A Note From Us</p>
         <blockquote class="love-quote">
@@ -220,9 +213,8 @@
         <div id="galleryShowcase" class="gallery-showcase"></div>
       </section>
 
-      <!-- Botanical Divider -->
       <div class="floral-divider reveal" aria-hidden="true">
-        <img src="assets/floral-divider.jpg" alt="" loading="lazy" decoding="async" />
+        <img src="assets/floral-divider.png" alt="" loading="lazy" decoding="async" />
       </div>
 
       <!-- ========== 5. VENUES & GOOGLE MAPS (ENGAGEMENT & WEDDING) ========== -->
@@ -296,43 +288,6 @@
       </a>
     </nav>
   </div>
-
-  <!-- ==================== FULLSCREEN PHOTO LIGHTBOX ==================== -->
-  <dialog id="lightboxDialog" class="lightbox-dialog" aria-label="Photo viewer">
-    <div class="lightbox-inner">
-      <div class="lightbox-topbar">
-        <span id="lightboxCounter" class="lightbox-counter">1 / 4</span>
-        <button type="button" id="lightboxCloseBtn" class="lightbox-icon-btn" aria-label="Close photo viewer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="lightbox-stage" id="lightboxStage">
-        <img id="lightboxImg" src="" alt="" class="lightbox-img" />
-      </div>
-
-      <div class="lightbox-caption-wrap">
-        <p id="lightboxCaption" class="lightbox-caption"></p>
-        <p id="lightboxDate" class="lightbox-date"></p>
-      </div>
-
-      <div class="lightbox-controls">
-        <button type="button" id="lightboxPrevBtn" class="lightbox-nav-btn" aria-label="Previous photo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-        <button type="button" id="lightboxNextBtn" class="lightbox-nav-btn" aria-label="Next photo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </dialog>
 
   <!-- ==================== PLACEHOLDER MAP DIALOG ==================== -->
   <dialog id="mapPlaceholderDialog" class="stationery-dialog" aria-labelledby="mapDialogTitle">
