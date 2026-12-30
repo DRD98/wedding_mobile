@@ -30,18 +30,18 @@ window.WEDDING_CONFIG = {
     eyebrow: "You are warmly invited",
     buttonLabel: "Open Invitation",
     sealInitials: "D&A",
-    cardImage: "assets/photos/cover-portrait.jpeg",
+    cardImage: "assets/photos/cover-portrait.avif",
     backgroundImage: "assets/portrait-arch.png",
   },
 
   // Starting Hero Section Background Photo
   hero: {
-    backgroundImage: "assets/photos/feature-portrait.jpeg",
+    backgroundImage: "assets/photos/feature-portrait.avif",
   },
 
   // Featured Arch Portrait (below the hero names)
   featuredPhoto: {
-    src: "assets/photos/feature-portrait.jpeg",
+    src: "assets/photos/feature-portrait.avif",
     alt: "Deep burgundy rose bouquet with champagne silk ribbon in golden light",
     caption: "First Step To Forever",
   },
@@ -62,16 +62,16 @@ window.WEDDING_CONFIG = {
     title: "Captured in Time",
     photos: [
       {
-        src: "assets/photos/feature_1.jpeg",
+        src: "assets/photos/feature_1.avif",
       },
       {
-        src: "assets/photos/feature_2.jpeg",
+        src: "assets/photos/feature_2.avif",
       },
       {
-        src: "assets/photos/feature_3.jpeg",
+        src: "assets/photos/feature_3.avif",
       },
       {
-        src: "assets/photos/feature_4.jpeg",
+        src: "assets/photos/feature_4.avif",
       },
     ],
   },
