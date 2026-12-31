@@ -108,10 +108,10 @@ window.WEDDING_CONFIG = {
       ceremony: {
         eyebrow: "Wedding Ceremony",
         label: "Wedding Church",
-        name: "St. Francis Xavier's Roman Catholic Church",
+        name: "St John the Baptist Church",
         time: "3:30 PM",
-        address: "Kathrikadavu, Kaloor 682017",
-        mapsUrl: "https://maps.app.goo.gl/dxrt9FGvqqit8iej9",
+        address: "Chakkalakkal, Palarivattom 682025",
+        mapsUrl: "https://maps.app.goo.gl/nR9fWDazaMKXFSru5",
         buttonLabel: "Open Church in Maps",
       },
       reception: {
