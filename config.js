@@ -111,7 +111,7 @@ window.WEDDING_CONFIG = {
         name: "St John the Baptist Church",
         time: "3:30 PM",
         address: "Chakkalakkal, Palarivattom 682025",
-        mapsUrl: "https://maps.app.goo.gl/nR9fWDazaMKXFSru5",
+        mapsUrl: "https://maps.app.goo.gl/TRP5AtojJXEg6Jnc7",
         buttonLabel: "Open Church in Maps",
       },
       reception: {
